@@ -76,14 +76,21 @@ a svg { flex: none; width: 20px; height: 20px; }
 
 .header-inner {
   display: grid;
-  grid-template-columns: 1fr auto 1fr;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   min-height: calc(var(--header-height) - 1px);
 }
 
 .brand { display: inline-flex; width: fit-content; align-items: center; gap: 13px; }
-.brand svg { width: 39px; height: 34px; color: var(--taupe); }
-.brand span { font: 400 clamp(19px, 1.8vw, 25px)/1 var(--serif); letter-spacing: -.025em; padding-top: .13em; }
+.brand-mark {
+  display: block;
+  flex: none;
+  width: 58px;
+  height: 64px;
+  object-fit: contain;
+  filter: drop-shadow(0 1px 1px #35261e24);
+}
+.brand > [data-text="name"] { font: 400 clamp(19px, 1.8vw, 25px)/1 var(--serif); letter-spacing: -.025em; padding-top: .13em; }
 
 .nav { display: flex; align-items: center; gap: clamp(23px, 3vw, 53px); }
 .nav a { position: relative; padding: 14px 0; font-size: 13px; font-weight: 500; white-space: nowrap; }
@@ -99,27 +106,6 @@ a svg { flex: none; width: 20px; height: 20px; }
   transition: transform .25s ease;
 }
 .nav a:is(:hover, [aria-current])::after { transform: scaleX(1); }
-
-.script-toggle {
-  justify-self: end;
-  display: flex;
-  padding: 3px;
-  border: 1px solid var(--line);
-}
-
-.script-toggle button {
-  border: 0;
-  background: none;
-  min-width: 42px;
-  min-height: 35px;
-  padding: 5px;
-  cursor: pointer;
-  font-size: 11px;
-  font-weight: 650;
-  letter-spacing: .065em;
-}
-.script-toggle button:hover { background: var(--sand); }
-.script-toggle [aria-pressed="true"] { background: var(--ink); color: var(--ivory); }
 
 .hero {
   position: relative;
@@ -163,7 +149,6 @@ h1 {
 }
 h1 span, h1 em { display: block; width: fit-content; }
 h1 em { color: var(--taupe); line-height: 1; font-weight: 400; }
-[lang="sr-Cyrl"] h1 { font-size: clamp(68px, 8.18vw, 140px); }
 
 .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 9px clamp(17px, 2vw, 28px); }
 .hero-button-primary,
@@ -286,19 +271,21 @@ h1 em { color: var(--taupe); line-height: 1; font-weight: 400; }
 .about-layout {
   display: grid;
   grid-template-columns: minmax(0, .87fr) minmax(0, 1.13fr);
-  align-items: center;
+  align-items: stretch;
   gap: clamp(37px, 7vw, 120px);
 }
 .about h2 { max-width: 12ch; margin-block: 18px 25px; font-size: clamp(46px, 5.1vw, 86px); }
-.about .body-copy { max-width: 36ch; margin-bottom: 16px; }
+.about .body-copy { max-width: 46ch; margin-bottom: 16px; }
 .about-photo {
   position: relative;
   isolation: isolate;
-  aspect-ratio: 1.38;
+  min-height: 0;
   background: #c8b49d;
   overflow: hidden;
 }
 .about-photo img {
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
   height: 100%;
@@ -379,10 +366,10 @@ h1 em { color: var(--taupe); line-height: 1; font-weight: 400; }
   object-position: 50% 50%;
   filter: saturate(.74) sepia(.12);
 }
-#pravni-savet .practice-photo { object-position: 50% 55%; }
-#zastupanje .practice-photo { object-position: 60% 47%; }
-#ugovori .practice-photo { filter: sepia(.24) brightness(1.2); }
-#pregovori .practice-photo { object-position: 55% 52%; filter: saturate(.54) sepia(.08); }
+#privredno-pravo .practice-photo { object-position: 50% 55%; }
+#radno-pravo .practice-photo { object-position: 60% 47%; }
+#krivicno-prekrsajno-pravo .practice-photo { filter: sepia(.24) brightness(1.2); }
+#gradjansko-pravo .practice-photo { object-position: 55% 52%; filter: saturate(.54) sepia(.08); }
 .practice-entry-title::after {
   content: "";
   position: absolute;
@@ -426,17 +413,6 @@ h1 em { color: var(--taupe); line-height: 1; font-weight: 400; }
   letter-spacing: -.035em;
   text-wrap: balance;
 }
-.practice-quote figcaption {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 4px 9px;
-  margin-top: 11px;
-  color: var(--muted);
-  font-size: 13px;
-}
-.practice-quote cite a { text-decoration: underline; text-underline-offset: 3px; }
 
 .contact {
   position: relative;
@@ -539,7 +515,6 @@ h1 em { color: var(--taupe); line-height: 1; font-weight: 400; }
   letter-spacing: -.045em;
   color: #3e3124;
 }
-.contact-message-intro p { max-width: 31ch; margin-top: 13px; color: #594b3a; }
 .contact-form {
   display: grid;
   gap: 18px;
@@ -610,11 +585,11 @@ h1 em { color: var(--taupe); line-height: 1; font-weight: 400; }
   justify-items: start;
   gap: 8px;
 }
-.footer-identity > svg {
-  width: 52px;
-  height: 43px;
-  margin-bottom: 4px;
-  color: #dbbd94;
+.footer-identity .brand-mark {
+  width: 90px;
+  height: 100px;
+  margin-bottom: 10px;
+  filter: brightness(1.22) drop-shadow(0 2px 3px #0003);
 }
 .footer-name {
   font: 400 clamp(31px, 3.5vw, 53px)/1.02 var(--serif);
@@ -660,17 +635,14 @@ h1 em { color: var(--taupe); line-height: 1; font-weight: 400; }
 
 @media (max-width: 790px) {
   :root { --header-height: 114px; }
-  .header-inner { grid-template-columns: 1fr auto; min-height: 0; }
+  .header-inner { grid-template-columns: minmax(0, 1fr); min-height: 0; }
   .brand { min-height: 65px; }
-  .brand svg { width: 32px; height: 28px; }
-  .script-toggle { grid-column: 2; grid-row: 1; }
-  .script-toggle button { min-height: 38px; }
+  .brand .brand-mark { width: 46px; height: 54px; }
   .nav { grid-column: 1 / -1; justify-content: space-between; gap: 10px; border-top: 1px solid var(--line); }
   .nav a { padding-block: 13px; }
   .hero-layout { grid-template-rows: auto auto; min-height: 0; }
   .hero-copy { padding: 43px 0 clamp(237px, 72vw, 452px); }
   h1 { font-size: clamp(64px, 13.7vw, 108px); margin-block: 23px 27px; }
-  [lang="sr-Cyrl"] h1 { font-size: clamp(48px, 11.9vw, 96px); }
   .hero-button-primary { padding-inline: 12px; gap: 13px; }
   .hero-visual { inset: auto 0 18px; height: clamp(310px, 87vw, 550px); }
   .hero-picture { object-position: 50% 31%; }
@@ -687,7 +659,7 @@ h1 em { color: var(--taupe); line-height: 1; font-weight: 400; }
   .contact-message-frame { inset-inline-end: -15%; width: min(106%, 450px); }
   .about-layout { gap: 33px; }
   .about h2 { max-width: 14ch; margin-block: 15px 19px; }
-  .about-photo { aspect-ratio: 1.37; }
+  .about-photo { aspect-ratio: 3 / 4; }
   .practice-header { gap: 19px; }
   .practice-entry-title { min-height: clamp(219px, 57vw, 340px); padding: 25px 21px; }
   .practice-entry-title h3 { font-size: clamp(41px, 8.5vw, 66px); }
@@ -703,7 +675,7 @@ h1 em { color: var(--taupe); line-height: 1; font-weight: 400; }
 @media (max-width: 360px) {
   :root { --gutter: 16px; }
   .brand { gap: 7px; }
-  .brand span { font-size: 18px; }
+  .brand > [data-text="name"] { font-size: 18px; }
   .nav a { font-size: 12.5px; }
   .hero-copy { padding-top: 31px; }
   h1 { font-size: 56px; }
